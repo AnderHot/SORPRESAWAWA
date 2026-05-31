@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Favorita - Sorpresa de Amor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #2e081c 0%, #0d0108 100%);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .font-love {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: rgba(255, 105, 180, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(255, 105, 180, 0.15);
+        }
+
+        .neon-glow {
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.8), 0 0 20px rgba(255, 105, 180, 0.4);
+        }
+
+        .pulse-heart {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .avatar-roblox {
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .avatar-roblox:hover {
+            transform: rotate(3deg) scale(1.03);
+        }
+
+        /* Polaroid Tape Effect */
+        .polaroid-tape {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 110px;
+            height: 35px;
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(2px);
+            border-left: 1px dashed rgba(255, 255, 255, 0.3);
+            border-right: 1px dashed rgba(255, 255, 255, 0.3);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Huye Botón No */
+        #btnNo {
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="text-pink-100 min-h-screen relative flex flex-col justify-between">
+
+    <!-- Fondo de Estrellas, Corazones y Pétalos interactivo -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Música de fondo (Apunta a tu carpeta de música) -->
+    <audio id="bgMusic" src="music/amor.mpeg" loop></audio>
+
+    <!-- Controlador flotante de música -->
+    <div class="fixed top-6 right-6 z-50">
+        <button id="musicToggle" class="glass-card p-3 sm:p-4 rounded-full flex items-center justify-center text-pink-300 hover:text-white transition-all shadow-lg active:scale-95">
+            <i id="musicIcon" class="fas fa-play text-lg sm:text-xl pulse-heart"></i>
+            <span class="text-xs ml-2 font-semibold hidden sm:inline">Nuestra Canción</span>
+        </button>
+    </div>
+
+    <!-- Encabezado / Referencia a Roblox -->
+    <header class="pt-8 sm:pt-12 px-4 text-center z-10">
+        <div class="max-w-4xl mx-auto space-y-4">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-300 text-xs sm:text-sm font-semibold tracking-wider uppercase shadow-inner">
+                <i class="fas fa-cubes text-pink-400"></i> Del Mundo Virtual a Mi Realidad Favorita
+            </div>
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-love text-white neon-glow">Nuestra Historia de Amor</h1>
+            <p class="text-pink-200/80 max-w-lg mx-auto text-xs sm:text-sm md:text-base px-2">
+                ¿Quién diría que un "¡Hola!" en un servidor de Roblox nos llevaría a construir el amor más real y hermoso del universo entero? ✨
+            </p>
+        </div>
+    </header>
+
+    <!-- Zona Central Sorpresa -->
+    <main class="flex-grow flex flex-col items-center justify-center px-4 sm:px-6 py-8 sm:py-12 z-10 gap-10 max-w-6xl mx-auto w-full">
+        
+        <!-- Contenedor adaptativo de dos columnas (Foto y Propuesta/Contador) -->
+        <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-8 items-center justify-center">
+            
+            <!-- Polaroid con tu imagen local en /img -->
+            <div class="flex justify-center">
+                <div class="glass-card p-4 sm:p-5 rounded-3xl max-w-xs sm:max-w-sm w-full avatar-roblox shadow-2xl relative border border-white/10 bg-white/[0.02]">
+                    <div class="polaroid-tape"></div>
+                    <div class="bg-slate-950/40 rounded-2xl overflow-hidden aspect-square relative border border-white/5">
+                        <img 
+                            src="img/nuestra_foto.png" 
+                            alt="Nosotros en Roblox" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x600/4d0a2d/fff?text=Tú+y+Yo+%E2%9D%A4%FE%8F%8F\n(Pon+tu+foto+aquí)';" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                    </div>
+                    <!-- Texto de la Polaroid -->
+                    <div class="mt-4 text-center">
+                        <span class="font-love text-2xl sm:text-3xl text-white block">Tú y Yo, por siempre</span>
+                        <div class="flex items-center justify-center gap-1.5 mt-2 bg-pink-500/10 py-1 px-3 rounded-full w-fit mx-auto border border-pink-500/20">
+                            <span class="text-[10px] sm:text-xs text-pink-300 font-semibold uppercase">Saldo de amor:</span>
+                            <span class="text-yellow-400 font-bold text-xs sm:text-sm">R$ <span>&infin;</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTENEDOR DE LA PROPUESTA O EL RELOJ (Dinamizado) -->
+            <div class="flex justify-center w-full">
+                <!-- Estado 1: La Gran Pregunta (Por defecto si no ha aceptado) -->
+                <div id="boxProposal" class="glass-card p-6 sm:p-8 rounded-3xl flex flex-col justify-center items-center text-center space-y-6 max-w-md w-full border border-pink-500/15 relative overflow-hidden h-[340px]">
+                    <div class="w-14 h-14 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400">
+                        <i class="fas fa-heart text-2xl pulse-heart"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl sm:text-3xl font-love text-white tracking-wide">Tengo una pregunta muy importante para ti...</h3>
+                        <p class="text-sm text-pink-300/80 mt-2 font-medium">¿Quieres empezar una vida conmigo? 💍</p>
+                    </div>
+                    
+                    <!-- Botonera interactiva -->
+                    <div class="flex items-center justify-center gap-4 w-full relative h-16">
+                        <button onclick="aceptarPropuesta()" class="px-8 py-3 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold text-sm shadow-lg shadow-pink-500/30 hover:scale-105 active:scale-95 transition-all z-10">
+                            ¡SÍ, ACEPTO! ❤
+                        </button>
+                        <button id="btnNo" onmouseover="huirBoton()" onclick="huirBoton()" class="px-6 py-2 rounded-full bg-slate-800 border border-white/10 text-pink-300 text-sm font-medium hover:bg-slate-700">
+                            No 😢
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Estado 2: El Reloj Contando (Oculto por defecto hasta que acepte) -->
+                <div id="boxCounter" class="glass-card p-6 sm:p-8 rounded-3xl flex flex-col justify-center items-center text-center space-y-4 max-w-md w-full border border-pink-500/10 hidden h-[340px]">
+                    <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center text-green-400">
+                        <i class="fas fa-clock text-xl animate-spin" style="animation-duration: 10s;"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white tracking-wide">Tiempo de Nuestra Gran Vida Juntos</h3>
+                    <p class="text-xs text-pink-300/70" id="exactStartDateText">Nuestra aventura real comenzó:</p>
+                    
+                    <div class="grid grid-cols-4 gap-2 sm:gap-4 w-full">
+                        <div class="bg-black/30 p-2 sm:p-3 rounded-xl border border-white/5">
+                            <span id="days" class="text-xl sm:text-3xl font-bold text-pink-400 block">00</span>
+                            <span class="text-[9px] sm:text-xs text-pink-200/50 uppercase">Días</span>
+                        </div>
+                        <div class="bg-black/30 p-2 sm:p-3 rounded-xl border border-white/5">
+                            <span id="hours" class="text-xl sm:text-3xl font-bold text-pink-400 block">00</span>
+                            <span class="text-[9px] sm:text-xs text-pink-200/50 uppercase">Horas</span>
+                        </div>
+                        <div class="bg-black/30 p-2 sm:p-3 rounded-xl border border-white/5">
+                            <span id="minutes" class="text-xl sm:text-3xl font-bold text-pink-400 block">00</span>
+                            <span class="text-[9px] sm:text-xs text-pink-200/50 uppercase">Min</span>
+                        </div>
+                        <div class="bg-black/30 p-2 sm:p-3 rounded-xl border border-white/5">
+                            <span id="seconds" class="text-xl sm:text-3xl font-bold text-pink-400 block">00</span>
+                            <span class="text-[9px] sm:text-xs text-pink-200/50 uppercase">Seg</span>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-pink-400/60 mt-2 italic">Te amo cada segundo más.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Botones Interactivos de la Cuadrícula -->
+        <div class="w-full max-w-4xl space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Botón 1: El Poema -->
+                <button onclick="openModal('poema')" class="glass-card p-6 sm:p-8 rounded-3xl text-center group hover:border-pink-500/50 hover:bg-pink-500/10 transition-all duration-300 active:scale-95 relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-24 h-24 bg-pink-500/10 rounded-full blur-xl group-hover:bg-pink-500/20 transition-all"></div>
+                    <div class="w-14 h-14 rounded-2xl bg-pink-500/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-feather-alt text-xl sm:text-2xl text-pink-300"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-semibold mb-2 text-white">Un Poema Eterno</h3>
+                    <p class="text-xs sm:text-sm text-pink-200/60">Versos dedicados a la persona que le dio vida a mi mundo virtual.</p>
+                </button>
+
+                <!-- Botón 2: La Poesita -->
+                <button onclick="openModal('poesita')" class="glass-card p-6 sm:p-8 rounded-3xl text-center group hover:border-pink-500/50 hover:bg-pink-500/10 transition-all duration-300 active:scale-95 relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-24 h-24 bg-purple-500/10 rounded-full blur-xl group-hover:bg-purple-500/20 transition-all"></div>
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-heartbeat text-xl sm:text-2xl text-purple-300"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-semibold mb-2 text-white">Una Poesita</h3>
+                    <p class="text-xs sm:text-sm text-pink-200/60">Rimas tiernas escritas con la velocidad del latido de mi corazón.</p>
+                </button>
+
+                <!-- Botón 3: Los Piropos -->
+                <button onclick="openModal('piropos')" class="glass-card p-6 sm:p-8 rounded-3xl text-center group hover:border-pink-500/50 hover:bg-pink-500/10 transition-all duration-300 active:scale-95 relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-24 h-24 bg-rose-500/10 rounded-full blur-xl group-hover:bg-rose-500/20 transition-all"></div>
+                    <div class="w-14 h-14 rounded-2xl bg-rose-500/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-laugh-beam text-xl sm:text-2xl text-rose-300"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-semibold mb-2 text-white">Piropos Roblox</h3>
+                    <p class="text-xs sm:text-sm text-pink-200/60">Frases divertidas de amor inspiradas en nuestras horas de juego.</p>
+                </button>
+
+            </div>
+
+            <!-- DISPENSADOR DE TICKETS DE AMOR -->
+            <div class="glass-card p-6 rounded-3xl max-w-xl mx-auto border border-pink-500/20 text-center relative overflow-hidden">
+                <h4 class="text-lg font-bold text-white mb-2"><i class="fas fa-ticket-alt text-yellow-400 mr-2"></i>Dispensador de Vales de Amor</h4>
+                <p class="text-xs text-pink-300/70 mb-4">¡Toca el botón para conseguir un cupón romántico canjeable!</p>
+                
+                <div id="ticket-display" class="bg-pink-500/10 border border-dashed border-pink-400/40 p-4 rounded-2xl mb-4 min-h-[60px] flex items-center justify-center transition-all duration-300">
+                    <span class="text-sm font-medium text-pink-200 italic">"Haz clic abajo para obtener tu primer vale..."</span>
+                </div>
+                
+                <button onclick="dispenseTicket()" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold text-xs uppercase tracking-wider shadow-lg shadow-pink-500/20 active:scale-95 transition-all">
+                    Obtener Vale de Amor
+                </button>
+            </div>
+
+            <!-- Sobre de la Carta de Amor -->
+            <div class="max-w-md mx-auto text-center mt-8">
+                <p class="text-[10px] uppercase tracking-widest text-pink-400 font-semibold mb-4">Mensaje Secreto</p>
+                <div id="envelopeTrigger" onclick="openEnvelope()" class="glass-card p-5 rounded-2xl cursor-pointer hover:border-pink-400/60 transition-all group active:scale-95 flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center text-pink-400 text-xl group-hover:animate-bounce">
+                            <i id="envelopeIcon" class="fas fa-envelope"></i>
+                        </div>
+                        <div class="text-left">
+                            <h4 class="text-white font-semibold text-sm sm:text-base">Abre la carta secreta</h4>
+                            <p class="text-xs text-pink-300/60">Toca para revelar lo que siento por ti</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right text-pink-400 text-sm"></i>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal de Poemas, Poesitas y Piropos -->
+    <div id="loveModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-md bg-black/60 hidden transition-all">
+        <div class="glass-card w-full max-w-lg rounded-3xl shadow-2xl p-6 sm:p-8 border border-white/20 transform scale-95 opacity-0 transition-all duration-300 relative" id="modalContent">
+            
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-pink-300 hover:text-white text-xl">
+                <i class="fas fa-times-circle"></i>
+            </button>
+
+            <div class="text-center">
+                <div class="w-14 h-14 rounded-2xl bg-pink-500/20 flex items-center justify-center mx-auto mb-4" id="modalIconContainer">
+                    <i id="modalIcon" class="fas fa-heart text-xl text-pink-400"></i>
+                </div>
+                <h2 id="modalTitle" class="text-2xl sm:text-3xl font-love text-white mb-6">Título de Amor</h2>
+                
+                <div id="modalBody" class="text-left text-pink-100/90 leading-relaxed text-xs sm:text-sm md:text-base bg-black/30 p-5 sm:p-6 rounded-2xl border border-white/5 max-h-80 overflow-y-auto">
+                    <!-- Contenido dinámico -->
+                </div>
+
+                <div class="mt-6 flex justify-center gap-4">
+                    <button onclick="closeModal()" class="px-6 py-2 glass-card text-pink-200 hover:text-white text-sm font-semibold rounded-xl transition-all">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de la Carta Romántica de Papel -->
+    <div id="letterModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-md bg-black/80 hidden">
+        <div class="bg-amber-50 text-slate-800 w-full max-w-xl rounded-2xl shadow-2xl p-6 sm:p-10 relative border-4 sm:border-8 border-double border-amber-200 overflow-y-auto max-h-[90vh]">
+            <button onclick="closeLetter()" class="absolute top-4 right-4 text-amber-900 hover:text-red-600 text-2xl">
+                <i class="fas fa-times-circle"></i>
+            </button>
+            <div class="font-serif space-y-4 sm:space-y-6">
+                <div class="text-center mb-4 sm:mb-6 border-b border-amber-200 pb-4">
+                    <i class="fas fa-heart text-red-500 text-3xl animate-pulse"></i>
+                    <h2 class="font-love text-3xl sm:text-4xl text-amber-900 mt-2">Mi querida princesa...</h2>
+                </div>
+                <p class="leading-relaxed text-xs sm:text-sm md:text-base text-justify">
+                    Nuestra historia comenzó de la manera más hermosa, en un mundo virtual donde las cosas se crean con bloques y códigos. Pero entre mundos, lobbys y partidas, lo que encontré en ti fue la conexión más pura, real e inquebrantable de mi vida entera.
+                </p>
+                <p class="leading-relaxed text-xs sm:text-sm md:text-base text-justify">
+                    Roblox nos cruzó en el camino, pero el destino decidió que nos quedaríamos juntos para siempre. Adoro cada una de nuestras risas compartidas, nuestras bromas internas, cada noche desvelándonos y sobre todo el inmenso calor que le traes a mi vida cotidiana. Eres mi refugio seguro, mi skin favorita, mi gran y eterno amor.
+                </p>
+                <div class="text-right font-love text-2xl sm:text-3xl text-amber-900 mt-6 sm:mt-8 border-t border-amber-200 pt-4">
+                    Siempre tuyo, <br>
+                    <span class="text-red-600 font-bold">Tu compañero favorito</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="py-6 text-center text-[10px] sm:text-xs text-pink-400/50 z-10 px-4">
+        <p>Confeccionado con muchísimo amor y cariño infinito.</p>
+        <p class="mt-1">© 2026 - Conexión de Almas en Roblox</p>
+    </footer>
+
+    <script>
+        // --- SISTEMA DEL BOTÓN TRAVIESO "NO" ---
+        function huirBoton() {
+            const btnNo = document.getElementById('btnNo');
+            const container = document.getElementById('boxProposal');
+            if (!btnNo || !container) return;
+
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = btnNo.getBoundingClientRect();
+
+            // Rango de escape seguro dentro de la tarjeta
+            const maxX = containerRect.width - btnRect.width - 40;
+            const maxY = containerRect.height - btnRect.height - 100;
+
+            const randomX = Math.random() * maxX + 20;
+            const randomY = Math.random() * maxY + 80;
+
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = `${randomX}px`;
+            btnNo.style.top = `${randomY}px`;
+        }
+
+
+        // --- LÓGICA DE ACEPTACIÓN DE PROPUESTA (💍) ---
+        let fechaInicio = null;
+        let updateTimerInterval = null;
+
+        function verificarEstadoPropuesta() {
+            const fechaAlmacenada = localStorage.getItem('amor_roblox_fecha_si');
+            
+            if (fechaAlmacenada) {
+                fechaInicio = new Date(fechaAlmacenada);
+                mostrarReloj();
+            } else {
+                document.getElementById('boxProposal').classList.remove('hidden');
+                document.getElementById('boxCounter').classList.add('hidden');
+            }
+        }
+
+        function aceptarPropuesta() {
+            // Guardar el momento exacto en el que dijo que SÍ
+            const ahora = new Date();
+            fechaInicio = ahora;
+            localStorage.setItem('amor_roblox_fecha_si', ahora.toISOString());
+
+            // 1. Estallido gigante de fuegos artificiales de corazones
+            lanzarGranExplosion();
+
+            // 2. Intentar auto-reproducir música de fondo
+            forzarMusicaAlAceptar();
+
+            // 3. Animación de transición en la tarjeta
+            const boxProposal = document.getElementById('boxProposal');
+            boxProposal.style.transform = "scale(0.8)";
+            boxProposal.style.opacity = "0";
+
+            setTimeout(() => {
+                boxProposal.classList.add('hidden');
+                mostrarReloj();
+                
+                // Mostrar un hermoso Modal romántico de confirmación
+                mostrarModalCelebracion(ahora);
+            }, 450);
+        }
+
+        function mostrarReloj() {
+            const boxCounter = document.getElementById('boxCounter');
+            boxCounter.classList.remove('hidden');
+            boxCounter.style.transform = "scale(0.9)";
+            boxCounter.style.opacity = "0";
+            
+            // Establecer texto de fecha exacta
+            const op = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+            document.getElementById('exactStartDateText').innerHTML = `Nuestra vida juntos comenzó el:<br><strong class="text-yellow-300 font-bold">${fechaInicio.toLocaleDateString('es-ES', op)} hs</strong>`;
+
+            setTimeout(() => {
+                boxCounter.style.transition = "all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)";
+                boxCounter.style.transform = "scale(1)";
+                boxCounter.style.opacity = "1";
+            }, 50);
+
+            // Iniciar intervalo de actualización
+            if (updateTimerInterval) clearInterval(updateTimerInterval);
+            updateTimerInterval = setInterval(actualizarContador, 1000);
+            actualizarContador();
+        }
+
+        function actualizarContador() {
+            if (!fechaInicio) return;
+            const ahora = new Date();
+            const diferencia = ahora - fechaInicio;
+
+            const msPorDia = 1000 * 60 * 60 * 24;
+            const msPorHora = 1000 * 60 * 60;
+            const msPorMinuto = 1000 * 60;
+
+            const dias = Math.floor(diferencia / msPorDia);
+            const horas = Math.floor((diferencia % msPorDia) / msPorHora);
+            const minutos = Math.floor((diferencia % msPorHora) / msPorMinuto);
+            const segundos = Math.floor((diferencia % msPorMinuto) / 1000);
+
+            document.getElementById('days').innerText = String(dias).padStart(2, '0');
+            document.getElementById('hours').innerText = String(horas).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(minutos).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(segundos).padStart(2, '0');
+        }
+
+        function lanzarGranExplosion() {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            // Lanzar ráfagas de 180 chispas flotando al centro de la pantalla
+            for (let i = 0; i < 180; i++) {
+                const p = new Spark(centerX, centerY, true);
+                p.speedX = (Math.random() * 10 - 5) * 1.5;
+                p.speedY = (Math.random() * 10 - 5) * 1.5;
+                p.size = Math.random() * 16 + 8;
+                p.opacity = 1;
+                particles.push(p);
+            }
+        }
+
+        function mostrarModalCelebracion(fecha) {
+            const op = { hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            const modalData = {
+                title: "¡DIJO QUE SÍ! 🎉💖",
+                icon: "fa-ring",
+                content: `
+                    <div class="text-center space-y-4">
+                        <p class="text-lg font-semibold text-yellow-300">¡Nuestra gran vida comenzó oficialmente!</p>
+                        <p class="text-sm">
+                            A partir de este preciso segundo (<strong class="text-white">${fecha.toLocaleTimeString('es-ES', op)}</strong>), nuestro amor real se registrará en este reloj eterno. 
+                        </p>
+                        <p class="text-sm text-pink-300 italic">
+                            "Ni con todo el código de Roblox se podría programar un lazo tan fuerte como el nuestro. ¡Te amaré cada segundo de mi vida!"
+                        </p>
+                        <div class="flex justify-center py-2 animate-bounce">
+                            <i class="fas fa-heart text-red-500 text-4xl"></i>
+                        </div>
+                    </div>
+                `
+            };
+            
+            modalTitle.textContent = modalData.title;
+            modalBody.innerHTML = modalData.content;
+            modalIcon.className = `fas ${modalData.icon} text-2xl text-white`;
+            modalIconContainer.className = `w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 bg-gradient-to-br from-yellow-400 to-rose-500 shadow-lg`;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+
+        // --- DISPENSADOR DE TICKETS DE AMOR ---
+        const tickets = [
+            "🎫 Vale por: Un abrazo súper fuerte la próxima vez que nos veamos. ❤",
+            "🎫 Vale por: Un paseo romántico virtual en Brookhaven.",
+            "🎫 Vale por: Quedarnos despiertos toda la noche hablando de todo.",
+            "🎫 Vale por: Una casita amueblada por mí en Adopt Me.",
+            "🎫 Vale por: Un besito en la frente por cada risa que me das. 😘",
+            "🎫 Vale por: Un día completo haciendo lo que tú quieras conmigo.",
+            "🎫 Vale por: Ser tu guardaespaldas personal en cualquier juego. 🛡",
+            "🎫 Vale por: Una noche de películas con videollamada."
+        ];
+
+        function dispenseTicket() {
+            const display = document.getElementById('ticket-display');
+            display.style.transform = "scale(0.95)";
+            display.style.opacity = "0.5";
+            
+            setTimeout(() => {
+                const randomTicket = tickets[Math.floor(Math.random() * tickets.length)];
+                display.innerHTML = `<span class="text-sm font-semibold text-yellow-300 animate-pulse">${randomTicket}</span>`;
+                display.style.transform = "scale(1.05)";
+                display.style.opacity = "1";
+                setTimeout(() => display.style.transform = "scale(1)", 150);
+
+                // Dispara pequeñas partículas desde el dispensador
+                for (let i = 0; i < 8; i++) {
+                    const rect = display.getBoundingClientRect();
+                    particles.push(new Spark(rect.left + rect.width / 2, rect.top + rect.height / 2, true));
+                }
+            }, 250);
+        }
+
+
+        // --- REPRODUCTOR DE MÚSICA LOCAL ---
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        const musicIcon = document.getElementById('musicIcon');
+        let isMusicPlaying = false;
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicIcon.className = "fas fa-play text-lg sm:text-xl pulse-heart";
+                isMusicPlaying = false;
+            } else {
+                bgMusic.play().then(() => {
+                    musicIcon.className = "fas fa-pause text-lg sm:text-xl fa-spin";
+                    isMusicPlaying = true;
+                }).catch(err => {
+                    console.error("Autoplay bloqueado por el navegador. Interactúa primero con la página.");
+                    alert("¡Toca la pantalla primero para que la música se pueda reproducir!");
+                });
+            }
+        }
+
+        function forzarMusicaAlAceptar() {
+            bgMusic.play().then(() => {
+                musicIcon.className = "fas fa-pause text-lg sm:text-xl fa-spin";
+                isMusicPlaying = true;
+            }).catch(e => console.log("Navegador bloqueó autoplay de audio. Normal."));
+        }
+
+        musicToggle.addEventListener('click', toggleMusic);
+
+
+        // --- CANVAS CON LLUVIA DE PÉTALOS, ESTRELLAS Y CORAZONES ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            particles = [];
+            initParticles();
+        });
+        resizeCanvas();
+
+        class Spark {
+            constructor(x, y, isHeart) {
+                this.x = x || Math.random() * canvas.width;
+                this.y = y || (x ? y : -20);
+                this.isHeart = isHeart !== undefined ? isHeart : Math.random() > 0.4;
+                this.size = Math.random() * (this.isHeart ? 12 : 3) + 3;
+                this.speedY = x ? (Math.random() * 4 - 2) : (Math.random() * 1.5 + 0.8);
+                this.speedX = Math.random() * 2 - 1;
+                this.opacity = Math.random() * 0.6 + 0.4;
+                this.color = `hsl(${Math.random() * 40 + 330}, 100%, 75%)`;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 2 - 1;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+                
+                // Si la partícula no es estallido, se recicla arriba
+                if (!this.rotationSpeed && this.y > canvas.height + 50) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                
+                if (this.isHeart) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0 + this.size / 4);
+                    ctx.quadraticCurveTo(0, 0, 0 - this.size / 2, 0);
+                    ctx.quadraticCurveTo(0 - this.size, 0, 0 - this.size, 0 + this.size / 3);
+                    ctx.quadraticCurveTo(0 - this.size, 0 + (this.size * 2) / 3, 0, 0 + this.size);
+                    ctx.quadraticCurveTo(0 + this.size, 0 + (this.size * 2) / 3, 0 + this.size, 0 + this.size / 3);
+                    ctx.quadraticCurveTo(0 + this.size, 0, 0 + this.size / 2, 0);
+                    ctx.quadraticCurveTo(0, 0, 0, 0 + this.size / 4);
+                    ctx.closePath();
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, this.size, this.size / 1.5, 0, 0, 2 * Math.PI);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            const particleCount = Math.min(60, Math.floor(canvas.width / 20));
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Spark(Math.random() * canvas.width, Math.random() * canvas.height));
+            }
+        }
+        initParticles();
+
+        function handleParticles() {
+            // Recorrer de atrás hacia adelante para poder borrar las de la explosión al agotarse
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.update();
+                p.draw();
+                
+                // Si la partícula proviene de la explosión del botón, disipar su opacidad
+                if (p.speedX > 1.5 || p.speedY > 1.5 || p.speedX < -1.5 || p.speedY < -1.5) {
+                    p.opacity -= 0.008;
+                    if (p.opacity <= 0) {
+                        particles.splice(i, 1);
+                    }
+                }
+            }
+        }
+
+        // Crear chispitas brillantes con el movimiento de ratón/toques
+        window.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.85) {
+                particles.push(new Spark(e.clientX, e.clientY, true));
+            }
+        });
+
+        window.addEventListener('touchmove', (e) => {
+            if (Math.random() > 0.85) {
+                const t = e.touches[0];
+                particles.push(new Spark(t.clientX, t.clientY, true));
+            }
+        });
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            handleParticles();
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+
+        // --- MODALES E INTERACCIONES ---
+        const poems = {
+            poema: {
+                title: "Nuestro Portal de Destino",
+                icon: "fa-feather-alt",
+                content: `
+                    Cruzamos mundos de bloques y pixeles,<br>
+                    buscando retos en salas sin final,<br>
+                    sin saber que detrás de los carteles<br>
+                    se ocultaba un cariño sideral.<br><br>
+                    
+                    Tu avatar corría alegre a mi lado,<br>
+                    uniendo mundos que el código formó,<br>
+                    pero lo que el destino nos ha dado,<br>
+                    es un amor que el alma real sintió.<br><br>
+                    
+                    No hay lag, ni fallo, ni error que nos detenga,<br>
+                    este lazo trasciende toda pantalla,<br>
+                    quiero que mi vida contigo siempre sostenga<br>
+                    la victoria más dulce de esta hermosa batalla.
+                `
+            },
+            poesita: {
+                title: "Pedacito de mi Cielo",
+                icon: "fa-heartbeat",
+                content: `
+                    Eres mi dulce y preciada skin favorita,<br>
+                    el juego del que nunca me quiero retirar,<br>
+                    la persona que hace mi alma tan bonita,<br>
+                    y con la que siempre elijo comenzar.<br><br>
+                    
+                    Si la vida fuera un mapa gigante,<br>
+                    te buscaría en cada rincón sin descansar,<br>
+                    porque eres mi tesoro más brillante,<br>
+                    al que por siempre voy a amar.
+                `
+            },
+            piropos: {
+                title: "Los Piropos de Mi Avatar",
+                icon: "fa-laugh-beam",
+                content: `
+                    <div class="space-y-4">
+                        <p class="border-l-4 border-pink-400 pl-4 italic">"¿Tienes un script instalado? Porque alteraste toda mi programación desde la primera vez que te vi en el lobby."</p>
+                        <p class="border-l-4 border-pink-400 pl-4 italic">"Ni con todo el Robux del mundo entero podría comprar un solo segundo de tu preciosa sonrisa."</p>
+                        <p class="border-l-4 border-pink-400 pl-4 italic">"Eres mi punto de spawn favorito. No importa a dónde vaya, siempre termino regresando directo a ti."</p>
+                        <p class="border-l-4 border-pink-400 pl-4 italic">"¿Jugamos Adopt Me? Porque quiero adoptarte en mi vida para siempre y nunca soltar tu mano."</p>
+                    </div>
+                `
+            }
+        };
+
+        const modal = document.getElementById('loveModal');
+        const modalContent = document.getElementById('modalContent');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const modalIcon = document.getElementById('modalIcon');
+        const modalIconContainer = document.getElementById('modalIconContainer');
+
+        function openModal(key) {
+            const data = poems[key];
+            if (!data) return;
+
+            modalTitle.textContent = data.title;
+            modalBody.innerHTML = data.content;
+            
+            modalIcon.className = `fas ${data.icon} text-2xl text-white`;
+            modalIconContainer.className = `w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 bg-gradient-to-br from-pink-500 to-purple-600 shadow-lg`;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+
+        // --- LÓGICA DE LA CARTA SECRETA ---
+        const letterModal = document.getElementById('letterModal');
+
+        function openEnvelope() {
+            const icon = document.getElementById('envelopeIcon');
+            icon.className = "fas fa-envelope-open text-pink-300 scale-125 transition-transform duration-300";
+            
+            for (let i = 0; i < 20; i++) {
+                particles.push(new Spark(window.innerWidth / 2, window.innerHeight / 2, true));
+            }
+
+            setTimeout(() => {
+                letterModal.classList.remove('hidden');
+            }, 400);
+        }
+
+        function closeLetter() {
+            letterModal.classList.add('hidden');
+            const icon = document.getElementById('envelopeIcon');
+            icon.className = "fas fa-envelope";
+        }
+
+        // --- INICIALIZAR ESTADO DE LA PROPUESTA ---
+        verificarEstadoPropuesta();
+    </script>
+</body>
+</html>
